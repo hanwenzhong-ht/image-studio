@@ -32,6 +32,8 @@ python3 -m http.server 8765 --directory dist
 
 ## 文档
 
+- [Netlify、域名、HTTPS 与发布维护](docs/NETLIFY_DEPLOYMENT.md)
+
 - [免费版与会员版规划](docs/PRICING_PLAN.md)
 - [使用指南](docs/USER_GUIDE.md)
 - [架构、测试与维护](docs/DEVELOPMENT.md)
