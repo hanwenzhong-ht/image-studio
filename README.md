@@ -32,6 +32,7 @@ python3 -m http.server 8765 --directory dist
 
 ## 文档
 
+- [免费版与会员版规划](docs/PRICING_PLAN.md)
 - [使用指南](docs/USER_GUIDE.md)
 - [架构、测试与维护](docs/DEVELOPMENT.md)
 - [蓝白视觉方向与批量工作流提案](docs/DESIGN_AND_WORKFLOW.md)
