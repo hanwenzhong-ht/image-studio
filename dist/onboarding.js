@@ -53,5 +53,6 @@
   modal.oncancel=e=>{e.preventDefault();close()};window.addEventListener('resize',position);document.addEventListener('scroll',position,true);modal.showModal();show();
  }
  let help=document.createElement('button');help.textContent='使用指南';help.onclick=guide;$('topExport').before(help);
- try{if(!localStorage.getItem('imgstudio-guide-v2'))guide()}catch{guide()}
+ function autoGuide(){if(importing||jobActive){setTimeout(autoGuide,300);return}try{if(!localStorage.getItem('imgstudio-guide-v2'))guide()}catch{guide()}}
+ setTimeout(autoGuide,0);
 })();
