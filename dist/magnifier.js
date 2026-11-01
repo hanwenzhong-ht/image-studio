@@ -9,9 +9,10 @@ if(typeof module!=='undefined')module.exports={lensPosition};
 if(typeof document!=='undefined'){
  const vp=$('viewport'),lens=document.createElement('canvas');lens.id='pointMagnifier';lens.hidden=true;lens.setAttribute('aria-hidden','true');vp.append(lens);
  function hide(){lens.hidden=true}
- function paint(){
-  if(edrag<0||!editSource||!ep[edrag]){hide();return}
-  const p=ep[edrag],size=Math.min(144,vp.clientWidth-16,vp.clientHeight-16);if(size<60){hide();return}
+ let nudgeTimer;
+ function paint(pointIndex=edrag){
+  if(pointIndex<0||!editSource||!ep[pointIndex]){hide();return}
+  const p=ep[pointIndex],size=Math.min(144,vp.clientWidth-16,vp.clientHeight-16);if(size<60){hide();return}
   const ratio=Math.min(window.devicePixelRatio||1,2),pixels=Math.round(size*ratio);if(lens.width!==pixels){lens.width=pixels;lens.height=pixels}
   const pos=lensPosition(viewX+p.x*zoom,viewY+p.y*zoom,vp.clientWidth,vp.clientHeight,size);
   Object.assign(lens.style,{left:pos.left+'px',top:pos.top+'px',width:size+'px',height:size+'px'});lens.hidden=false;
@@ -24,5 +25,5 @@ if(typeof document!=='undefined'){
  }
  for(const name of ['onpointerdown','onpointermove']){const prior=vp[name];vp[name]=function(e){prior?.call(this,e);paint()}}
  for(const name of ['onpointerup','onpointercancel']){const prior=vp[name];vp[name]=function(e){prior?.call(this,e);hide()}}
- vp.addEventListener('lostpointercapture',hide);window.addEventListener('blur',hide);$('editor').addEventListener('close',hide);$('layoutTab').addEventListener('click',hide);
+ document.addEventListener('point-nudged',()=>{clearTimeout(nudgeTimer);paint(activePoint);nudgeTimer=setTimeout(hide,900)});vp.addEventListener('lostpointercapture',hide);window.addEventListener('blur',hide);$('editor').addEventListener('close',hide);$('layoutTab').addEventListener('click',hide);
 }

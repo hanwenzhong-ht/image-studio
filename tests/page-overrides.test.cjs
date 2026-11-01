@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict');const {calculateLayout}=require('../dist/layout.js');
+const item=id=>({id,img:{width:800,height:600}});const rows=[{items:[item('a')],pageId:'a',pageConfig:{orientation:'l',rowsPerPage:2}},{items:[item('b')],pageId:'a',pageConfig:{orientation:'l',rowsPerPage:2}},{items:[item('c')],pageId:'b',pageConfig:{orientation:'p',rowsPerPage:1}}];
+const pages=calculateLayout(rows,{w:210,h:297,m:12,g:6,rg:6,rowsPerPage:1});assert.equal(pages.length,2);assert.equal(pages[0].settings.w,297);assert.equal(pages[1].settings.w,210);assert.deepEqual(pages.flatMap(p=>p.map(r=>r.ri)),[0,1,2]);for(const p of pages)for(const r of p)for(const b of r.boxes){assert(b.x+b.w<=p.settings.w-12+.01);assert(b.y+b.h<=p.settings.h-12+.01)}
+rows[0].pageConfig.rowsPerPage=1;assert.equal(calculateLayout(rows,{w:210,h:297,m:12,g:6,rg:6,rowsPerPage:1}).length,3);console.log('PASS mixed orientations, page boundaries, overflow and source indices');
