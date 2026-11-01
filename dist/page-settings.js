@@ -32,4 +32,4 @@ async function quickRotate(item,button){
   const next=await imageItem(await canvasBlob(cv),item.name);checkpoint();item.url=next.url;item.img=next.img;item.edited=true;item.editBase={url:next.url,img:next.img};delete item.editParams;delete item.pendingEdit;delete item.reviewIssue;item.reviewState='confirmed';item.manualConfirmed=true;item.reviewReason='已确认左转 90°';render();await saveDraft();
  }catch(e){$('status').textContent='旋转失败：'+e.message}finally{button.disabled=false}
 }
-$('viewport').nextElementSibling.textContent+=' 点击选中点后用方向键微调 1 像素，Shift＋方向键移动 10 像素。';
+$('viewport').nextElementSibling.textContent+=' 点击选中点后，Tab 切换下一点，Shift＋Tab 切换上一点；方向键微调 1 像素，Shift＋方向键移动 10 像素。Esc 返回工具栏。';
