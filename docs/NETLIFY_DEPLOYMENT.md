@@ -2,13 +2,13 @@
 
 本文记录自部署到 Netlify 时的通用配置，供复现本站的静态发布方式。站点名称、Site ID、Deploy ID 等具体标识请替换为你自己项目的值。
 
-- 生产项目：<your-netlify-site-name>
-- 默认地址：https://<your-netlify-site-name>.netlify.app/
+- 生产项目：`<your-netlify-site-name>`
+- 默认地址：`https://<your-netlify-site-name>.netlify.app/`
 - 主域名：https://imgstudio.top/
 - www 别名：www.imgstudio.top，Netlify 配置为跳转主域名。
-- 控制台：https://app.netlify.com/projects/<your-netlify-site-name>/overview
+- 控制台：`https://app.netlify.com/projects/<your-netlify-site-name>/overview`
 - 发布方式：通过 Netlify Drop 上传 dist 内容的 ZIP；不是 GitHub 自动发布。
-- DNS：保留域名服务商原 nameserver，添加 Netlify 要求的根域名 A 记录与 www CNAME 记录（www 指向 <your-netlify-site-name>.netlify.app）。
+- DNS：保留域名服务商原 nameserver，添加 Netlify 要求的根域名 A 记录与 www CNAME 记录（www 指向 `<your-netlify-site-name>.netlify.app`）。
 - HTTPS：使用 Netlify 托管的 Let's Encrypt，签发需要 DNS 生效。
 
 后续发布应更新现有项目，不要再次创建新项目。当前 GitHub push 不会自动更新 Netlify；可上传新的 dist 发布包或另行配置持续部署。
@@ -17,7 +17,7 @@
 
 ## 运行配置与维护
 
-- Netlify Site ID：<your-netlify-site-id>（在 Netlify 项目设置中查看，勿写入公开仓库）。
+- Netlify Site ID：`<your-netlify-site-id>`（在 Netlify 项目设置中查看，勿写入公开仓库）。
 - 资源目录：dist；无构建命令，无应用服务器、数据库或环境变量；图片在浏览器处理。
 - HTTPS 由 Netlify / Let's Encrypt 托管；不要关闭证书校验排错。
 - Powered by Netlify：Project configuration → General → Powered by Netlify badge，取消 Show the badge 并保存。
